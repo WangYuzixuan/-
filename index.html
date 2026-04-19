@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>求职申请管理看板</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome CDN -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWix+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkR4j8blnG9R8i9Yq1L0h+XQxQ2w2xg4x0gA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <!-- Custom stylesheet -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-800">
+  <div class="app-shell">
+    <!-- Header / Top Navigation -->
+    <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500 text-white shadow-sm">
+            <i class="fa-solid fa-briefcase"></i>
+          </div>
+          <div>
+            <h1 class="text-lg font-bold tracking-tight">求职申请管理看板</h1>
+            <p class="text-xs text-slate-500">Campus Job Tracker (Prototype)</p>
+          </div>
+        </div>
+
+        <nav class="hidden items-center gap-5 md:flex">
+          <a href="#" class="text-sm font-medium text-slate-700 hover:text-emerald-600">总览</a>
+          <a href="#" class="text-sm font-medium text-slate-700 hover:text-emerald-600">申请管道</a>
+          <a href="#" class="text-sm font-medium text-slate-700 hover:text-emerald-600">日程提醒</a>
+          <a href="#" class="text-sm font-medium text-slate-700 hover:text-emerald-600">个人简历</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <div class="inline-flex items-center rounded-lg border border-slate-300 bg-white p-1">
+            <button
+              id="view-kanban-btn"
+              type="button"
+              class="rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition"
+            >
+              看板视图
+            </button>
+            <button
+              id="view-list-btn"
+              type="button"
+              class="rounded-md px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-100"
+            >
+              列表视图
+            </button>
+          </div>
+
+          <button
+            class="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+            type="button"
+          >
+            <i class="fa-solid fa-plus"></i>
+            新建申请
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Layout: 3-column on desktop / 2-column on tablet / 1-column on mobile -->
+    <main class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <!-- Left Panel -->
+      <section class="panel-card lg:col-span-3">
+        <div class="panel-head">
+          <h2 class="panel-title"><i class="fa-solid fa-filter"></i> 筛选与状态</h2>
+        </div>
+        <div class="panel-body space-y-4">
+          <div>
+            <label for="keyword-input" class="mb-1 block text-xs font-semibold text-slate-600">关键词搜索</label>
+            <div class="relative">
+              <i class="fa-solid fa-magnifying-glass pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400"></i>
+              <input
+                id="keyword-input"
+                type="text"
+                placeholder="公司 / 岗位关键词"
+                class="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+              />
+            </div>
+          </div>
+
+          <div>
+            <p class="mb-2 text-xs font-semibold text-slate-600">阶段筛选</p>
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">
+              <label class="flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs text-slate-700">
+                <input type="checkbox" class="stage-filter" value="prepare" checked />
+                准备投递
+              </label>
+              <label class="flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs text-slate-700">
+                <input type="checkbox" class="stage-filter" value="applied" checked />
+                已投递
+              </label>
+              <label class="flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs text-slate-700">
+                <input type="checkbox" class="stage-filter" value="test" checked />
+                笔试/测评
+              </label>
+              <label class="flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs text-slate-700">
+                <input type="checkbox" class="stage-filter" value="interview" checked />
+                面试中
+              </label>
+              <label class="flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs text-slate-700">
+                <input type="checkbox" class="stage-filter" value="result" checked />
+                结果(Offer/拒绝)
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <p class="mb-2 text-xs font-semibold text-slate-600">时间筛选（按网申截止日）</p>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="date-start" class="mb-1 block text-[11px] text-slate-500">开始日期</label>
+                <input
+                  id="date-start"
+                  type="date"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-2 py-2 text-xs outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                />
+              </div>
+              <div>
+                <label for="date-end" class="mb-1 block text-[11px] text-slate-500">结束日期</label>
+                <input
+                  id="date-end"
+                  type="date"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-2 py-2 text-xs outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                />
+              </div>
+            </div>
+            <div class="mt-2 grid grid-cols-4 gap-2">
+              <button
+                type="button"
+                class="quick-range-btn rounded-md border border-slate-300 bg-white px-2 py-1.5 text-[11px] font-semibold text-slate-600 transition hover:border-emerald-300 hover:text-emerald-700"
+                data-days="0"
+              >
+                今天
+              </button>
+              <button
+                type="button"
+                class="quick-range-btn rounded-md border border-slate-300 bg-white px-2 py-1.5 text-[11px] font-semibold text-slate-600 transition hover:border-emerald-300 hover:text-emerald-700"
+                data-days="7"
+              >
+                7天内
+              </button>
+              <button
+                type="button"
+                class="quick-range-btn rounded-md border border-slate-300 bg-white px-2 py-1.5 text-[11px] font-semibold text-slate-600 transition hover:border-emerald-300 hover:text-emerald-700"
+                data-days="30"
+              >
+                30天内
+              </button>
+              <button
+                type="button"
+                class="quick-range-btn rounded-md border border-slate-300 bg-white px-2 py-1.5 text-[11px] font-semibold text-slate-600 transition hover:border-emerald-300 hover:text-emerald-700"
+                data-days=""
+              >
+                全部
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+            <p class="text-xs text-slate-500">当前匹配</p>
+            <p id="filter-result-count" class="text-sm font-bold text-emerald-700">0 条</p>
+          </div>
+
+          <button
+            id="reset-filters-btn"
+            type="button"
+            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
+          >
+            重置筛选
+          </button>
+        </div>
+      </section>
+
+      <!-- Middle Panel -->
+      <section class="panel-card lg:col-span-6">
+        <div class="panel-head">
+          <h2 class="panel-title"><i class="fa-solid fa-table-columns"></i> 申请管道看板</h2>
+        </div>
+        <div class="panel-body">
+          <div id="kanban-view">
+            <p class="text-sm text-slate-600">按阶段自动分列展示：准备投递 / 已投递 / 笔试测评 / 面试中 / 结果。</p>
+            <div id="kanban-root" class="mt-4 overflow-x-auto">
+              <div class="min-w-[920px] grid grid-cols-5 gap-4" id="kanban-columns"></div>
+            </div>
+          </div>
+
+          <div id="list-view" class="hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="text-sm text-slate-600">列表视图支持按公司名称快速搜索。</p>
+              <div class="relative w-full sm:w-64">
+                <i class="fa-solid fa-magnifying-glass pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400"></i>
+                <input
+                  id="list-company-search"
+                  type="text"
+                  placeholder="搜索公司名称"
+                  class="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                />
+              </div>
+            </div>
+
+            <div class="mt-3 overflow-x-auto rounded-xl border border-slate-200">
+              <table class="min-w-[760px] w-full border-collapse text-left text-sm">
+                <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                  <tr>
+                    <th class="px-3 py-3">公司</th>
+                    <th class="px-3 py-3">岗位</th>
+                    <th class="px-3 py-3">当前阶段</th>
+                    <th class="px-3 py-3">投递时间</th>
+                    <th class="px-3 py-3">最后跟进时间</th>
+                    <th class="px-3 py-3">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="list-table-body" class="divide-y divide-slate-200 bg-white"></tbody>
+              </table>
+            </div>
+          </div>
+          <p id="list-empty-tip" class="mt-3 hidden rounded-lg border border-dashed border-slate-300 bg-slate-50 px-3 py-4 text-center text-sm text-slate-500">暂无匹配记录</p>
+        </div>
+      </section>
+
+      <!-- Right Panel -->
+      <section class="panel-card lg:col-span-3">
+        <div class="panel-head">
+          <h2 class="panel-title"><i class="fa-regular fa-calendar"></i> 即将到期的日程</h2>
+        </div>
+        <div class="panel-body space-y-3">
+          <p class="text-sm text-slate-600">未来 7 天内需要完成的网申与面试，按时间先后排列。</p>
+          <div
+            id="upcoming-timeline"
+            class="max-h-[520px] space-y-2 overflow-y-auto pr-1"
+            aria-live="polite"
+          ></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Job Detail Drawer -->
+  <div
+    id="job-modal"
+    class="drawer-overlay hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="job-modal-title"
+  >
+    <aside class="drawer-panel h-full w-full max-w-xl bg-white shadow-2xl">
+      <div class="flex h-full flex-col">
+        <div class="border-b border-slate-200 px-5 py-4 sm:px-6">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wide text-emerald-600">岗位详情</p>
+              <h3 id="job-modal-title" class="mt-1 text-xl font-bold text-slate-900">-</h3>
+            </div>
+            <button
+              id="modal-close-btn"
+              type="button"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
+              aria-label="关闭抽屉"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex-1 space-y-5 overflow-y-auto px-5 py-4 sm:px-6">
+          <div class="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm sm:grid-cols-2">
+            <div>
+              <p class="text-xs text-slate-500">公司</p>
+              <p id="modal-company" class="mt-1 font-semibold text-slate-800">-</p>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500">当前阶段</p>
+              <p id="modal-stage" class="mt-1 font-semibold text-slate-800">-</p>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500">截止日期</p>
+              <p id="modal-deadline" class="mt-1 font-semibold text-slate-800">-</p>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500">面试时间</p>
+              <p id="modal-interview" class="mt-1 font-semibold text-slate-800">-</p>
+            </div>
+          </div>
+
+          <section class="rounded-xl border border-slate-200 bg-white p-4">
+            <div class="mb-3 flex items-center justify-between">
+              <h4 class="text-sm font-bold text-slate-900">求职时间线</h4>
+              <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">实时追加</span>
+            </div>
+            <div id="timeline-list" class="timeline-list space-y-4"></div>
+
+            <div class="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3">
+              <p class="text-xs font-semibold text-slate-600">快速添加节点</p>
+              <div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                <select
+                  id="timeline-node-type"
+                  class="rounded-lg border border-slate-300 bg-white px-2 py-2 text-xs outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                >
+                  <option value="投递简历">投递简历</option>
+                  <option value="笔试">笔试</option>
+                  <option value="测评">测评</option>
+                  <option value="一面">一面</option>
+                  <option value="二面">二面</option>
+                  <option value="HR面">HR面</option>
+                  <option value="Offer">Offer</option>
+                  <option value="拒绝">拒绝</option>
+                </select>
+                <input
+                  id="timeline-node-date"
+                  type="date"
+                  class="rounded-lg border border-slate-300 bg-white px-2 py-2 text-xs outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                />
+                <button
+                  id="timeline-add-btn"
+                  type="button"
+                  class="inline-flex items-center justify-center gap-1 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700"
+                >
+                  <i class="fa-solid fa-plus"></i>
+                  添加节点
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <div>
+            <h4 class="text-sm font-bold text-slate-900">面试复盘备注</h4>
+            <p class="mt-1 text-xs text-slate-500">此区域为静态交互演示，点击保存后仅关闭抽屉。</p>
+            <textarea
+              id="modal-note"
+              class="mt-3 min-h-[110px] w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+              placeholder="记录本轮表现、亮点问题、后续改进点..."
+            ></textarea>
+            <div class="mt-3 flex justify-end">
+              <button
+                id="modal-save-btn"
+                type="button"
+                class="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700"
+              >
+                <i class="fa-regular fa-floppy-disk"></i>
+                保存
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

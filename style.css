@@ -1,0 +1,136 @@
+:root {
+  --brand: #059669;
+  --brand-strong: #047857;
+  --bg-soft: #f1f5f9;
+  --card-border: #e2e8f0;
+  --card-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background:
+    radial-gradient(circle at top right, rgba(16, 185, 129, 0.08), transparent 30%),
+    radial-gradient(circle at bottom left, rgba(14, 116, 144, 0.08), transparent 25%),
+    var(--bg-soft);
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.panel-card {
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+.panel-head {
+  padding: 14px 16px;
+  border-bottom: 1px solid #edf2f7;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.panel-title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.panel-body {
+  padding: 16px;
+}
+
+.schedule-item {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.schedule-item .title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.schedule-item .meta {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: #475569;
+}
+
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(15, 23, 42, 0.5);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.drawer-overlay.is-open {
+  opacity: 1;
+}
+
+.drawer-panel {
+  transform: translateX(100%);
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.drawer-overlay.is-open .drawer-panel {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.timeline-list {
+  position: relative;
+  padding-left: 18px;
+}
+
+.timeline-list::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, #86efac 0%, #cbd5e1 100%);
+}
+
+.timeline-item {
+  position: relative;
+  border: 1px solid #dbeafe;
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -17px;
+  top: 12px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #059669;
+  box-shadow: 0 0 0 2px #d1fae5;
+}
